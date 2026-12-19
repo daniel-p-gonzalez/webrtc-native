@@ -20,7 +20,11 @@ jobs:
         with:
           fetch-depth: 0 # Treeless clone. Slightly less performant than a shallow clone, but makes finding diffs instantaneous.
           filter: tree:0 # See: https://github.blog/open-source/git/get-up-to-speed-with-partial-clone-and-shallow-clone/
-
+      - name: Raise ICE fail timeout
+        shell: bash
+        run: |
+          grep -rln "define ICE_FAIL_TIMEOUT" thirdparty/ | xargs sed -i 's/#define ICE_FAIL_TIMEOUT 30000/#define ICE_FAIL_TIMEOUT 600000/'
+          grep -rn "define ICE_FAIL_TIMEOUT" thirdparty/
       # This needs to happen before Python and npm execution; it must happen before any extra files are written.
       - name: .gitignore checks (gitignore_check.sh)
         run: |
