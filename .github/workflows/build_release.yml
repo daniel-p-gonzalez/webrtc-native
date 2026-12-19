@@ -137,11 +137,13 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Raise ICE fail timeout
+      - name: Raise ICE PAC timeout
         shell: bash
         run: |
-          grep -rln "define ICE_FAIL_TIMEOUT" thirdparty/ | xargs sed -i 's/#define ICE_FAIL_TIMEOUT 30000/#define ICE_FAIL_TIMEOUT 600000/'
-          grep -rn "define ICE_FAIL_TIMEOUT" thirdparty/
+          F=thirdparty/libdatachannel/deps/libjuice/src/agent.h
+          sed -i 's/#define ICE_PAC_TIMEOUT [0-9]*/#define ICE_PAC_TIMEOUT 600000/' "$F"
+          grep -n "define ICE_PAC_TIMEOUT" "$F"
+          grep -q "define ICE_PAC_TIMEOUT 600000" "$F"
 
       - name: Restore Godot build cache
         uses: ./.github/actions/godot-cache-restore
